@@ -100,11 +100,9 @@ def main():
         reschedule_user(app, user)
     logger.info("Scheduled jobs restored for %d users", len(db.get_all_users()))
 
-    import datetime as _dt
-    app.job_queue.run_weekly(
+    app.job_queue.run_custom(
         budget_report_job,
-        time=_dt.time(20, 0),
-        day=6,  # Sunday
+        job_kwargs={"trigger": "cron", "day_of_week": "sun", "hour": 20, "minute": 0},
         name="budget_weekly_report",
     )
     logger.info("Budget weekly report scheduled for Sunday 20:00 UTC")
