@@ -19,6 +19,7 @@ from telegram import BotCommand
 from telegram.ext import Application, ApplicationBuilder, CallbackQueryHandler, CommandHandler
 
 import db
+from handlers.budget_report import budget_report_job, cmd_budget
 from handlers.earthquake import cmd_earthquake, earthquake_check_job, seed_earthquake_cache_if_empty
 from handlers.fuel_commands import cmd_check, cmd_municipio, cmd_predict, cmd_province, cmd_statistics
 from handlers.scheduling import reschedule_user
@@ -56,6 +57,7 @@ _BOT_COMMANDS = [
     BotCommand("timezone",    "Set timezone offset: /timezone +2"),
     BotCommand("language",    "Change language"),
     BotCommand("location",    "Show current location"),
+    BotCommand("budget",      "Weekly expense report"),
     BotCommand("stop",        "Disable daily notifications"),
     BotCommand("start",       "Show help"),
 ]
@@ -87,6 +89,7 @@ def main():
     app.add_handler(CommandHandler("predict", cmd_predict))
     app.add_handler(CommandHandler("statistics", cmd_statistics))
     app.add_handler(CommandHandler("stop", cmd_stop))
+    app.add_handler(CommandHandler("budget", cmd_budget))
     app.add_handler(CommandHandler("earthquake", cmd_earthquake))
     app.add_handler(CommandHandler("timezone", cmd_timezone))
     app.add_handler(CallbackQueryHandler(cb_language, pattern=r"^lang:"))
@@ -96,6 +99,15 @@ def main():
     for user in db.get_all_users():
         reschedule_user(app, user)
     logger.info("Scheduled jobs restored for %d users", len(db.get_all_users()))
+
+    import datetime as _dt
+    app.job_queue.run_weekly(
+        budget_report_job,
+        time=_dt.time(20, 0),
+        day=6,  # Sunday
+        name="budget_weekly_report",
+    )
+    logger.info("Budget weekly report scheduled for Sunday 20:00 UTC")
 
     app.job_queue.run_repeating(
         earthquake_check_job,

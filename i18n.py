@@ -129,6 +129,10 @@ _T = {
         "daily_sunset": "Sunset",
         "daily_waves": "Waves",
         "hourly_forecast_header": "⏰ Hourly forecast",
+        # budget report
+        "budget_header": "📊 Weekly expenses {d1} – {d2}\n",
+        "budget_no_data": "No expense data for this period.",
+        "budget_total": "Total: {total} €",
     },
     "es": {
         "welcome": (
@@ -254,6 +258,10 @@ _T = {
         "daily_sunset": "Atardecer",
         "daily_waves": "Oleaje",
         "hourly_forecast_header": "⏰ Previsión horaria",
+        # budget report
+        "budget_header": "📊 Gastos de la semana {d1} – {d2}\n",
+        "budget_no_data": "Sin datos de gastos para este período.",
+        "budget_total": "Total: {total} €",
     },
     "ru": {
         "welcome": (
@@ -379,6 +387,10 @@ _T = {
         "daily_sunset": "Закат",
         "daily_waves": "Волны",
         "hourly_forecast_header": "⏰ Почасовой прогноз",
+        # budget report
+        "budget_header": "📊 Расходы за неделю {d1} – {d2}\n",
+        "budget_no_data": "Нет данных о расходах за этот период.",
+        "budget_total": "Итого: {total} €",
     },
 }
 
