@@ -5,6 +5,7 @@ PostgreSQL persistence for fuel price history and per-user settings.
 import json
 import logging
 import os
+from contextlib import contextmanager
 from pathlib import Path
 
 import psycopg2
@@ -20,8 +21,17 @@ _DEFAULT_PROVINCE = os.environ.get("PROVINCE_CODE", "29")
 _DEFAULT_MUNICIPIO = os.environ.get("MUNICIPIO_NAME", "")
 
 
+@contextmanager
 def get_connection():
-    return psycopg2.connect(DATABASE_URL)
+    conn = psycopg2.connect(DATABASE_URL)
+    try:
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
 def init_schema():
