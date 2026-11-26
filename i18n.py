@@ -128,6 +128,10 @@ _T = {
         "daily_sunrise": "Sunrise",
         "daily_sunset": "Sunset",
         "daily_waves": "Waves",
+        "moon_full_today": "🌕 Full moon today at {time}",
+        "moon_new_today": "🌑 New moon today at {time}",
+        "moon_full_in": "🌔 Full moon in {days} days",
+        "moon_new_in": "🌘 New moon in {days} days",
         "hourly_forecast_header": "⏰ Hourly forecast",
         # budget report
         "budget_header": "📊 Weekly expenses {d1} – {d2}\n",
@@ -257,6 +261,10 @@ _T = {
         "daily_sunrise": "Amanecer",
         "daily_sunset": "Atardecer",
         "daily_waves": "Oleaje",
+        "moon_full_today": "🌕 Luna llena hoy a las {time}",
+        "moon_new_today": "🌑 Luna nueva hoy a las {time}",
+        "moon_full_in": "🌔 Luna llena en {days} días",
+        "moon_new_in": "🌘 Luna nueva en {days} días",
         "hourly_forecast_header": "⏰ Previsión horaria",
         # budget report
         "budget_header": "📊 Gastos de la semana {d1} – {d2}\n",
@@ -386,6 +394,10 @@ _T = {
         "daily_sunrise": "Восход",
         "daily_sunset": "Закат",
         "daily_waves": "Волны",
+        "moon_full_today": "🌕 Полнолуние сегодня в {time}",
+        "moon_new_today": "🌑 Новолуние сегодня в {time}",
+        "moon_full_in": "🌔 До полнолуния {days} дн.",
+        "moon_new_in": "🌘 До новолуния {days} дн.",
         "hourly_forecast_header": "⏰ Почасовой прогноз",
         # budget report
         "budget_header": "📊 Расходы за неделю {d1} – {d2}\n",

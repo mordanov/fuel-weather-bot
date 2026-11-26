@@ -101,7 +101,9 @@ async def _user_daily_job(context: ContextTypes.DEFAULT_TYPE):
         forecast = weather_api.fetch_daily_forecast(lat, lon)
         await context.bot.send_message(
             chat_id=chat_id,
-            text=weather_api.format_daily_forecast_message(forecast, lang=lang),
+            text=weather_api.format_daily_forecast_message(
+                forecast, lang=lang, tz_offset=user.get("timezone_offset", 0)
+            ),
         )
     except Exception as e:
         logger.error("Failed to send daily weather forecast to %s: %s", chat_id, e)

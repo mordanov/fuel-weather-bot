@@ -140,8 +140,9 @@ def fetch_daily_forecast(lat: float, lon: float) -> dict:
     return result
 
 
-def format_daily_forecast_message(forecast: dict, lang: str = "en") -> str:
+def format_daily_forecast_message(forecast: dict, lang: str = "en", tz_offset: int = 0) -> str:
     from i18n import t
+    from moon import format_moon_line
 
     codes = WMO_CODES.get(lang, WMO_CODES["en"])
     condition = codes.get(forecast.get("weather_code"), "")
@@ -180,6 +181,7 @@ def format_daily_forecast_message(forecast: dict, lang: str = "en") -> str:
     ]
     if forecast.get("wave_height_max") is not None:
         lines.append(f"🌊  {t(lang, 'daily_waves')}:  max {forecast['wave_height_max']:.1f} m")
+    lines.append(format_moon_line(lang, tz_offset=tz_offset))
     return "\n".join(lines)
 
 

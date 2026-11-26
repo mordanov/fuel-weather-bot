@@ -31,6 +31,7 @@ from telegram.constants import ParseMode
 
 import i18n
 import db
+from moon import format_moon_line
 from geo.aggregator import GeoDataAggregator
 from geo.models import Location, GeoResult
 from geo.providers.air_quality import AirQualityProvider, aqi_label
@@ -449,6 +450,8 @@ async def cmd_around(update: Update, context: ContextTypes.DEFAULT_TYPE):
     ]:
         if name in results:
             parts.append(fmt_fn(results[name], lang))
+    if parts:
+        parts.append(format_moon_line(lang, tz_offset=user.get("timezone_offset", 0)))
 
     await update.message.reply_text("\n\n".join(parts) if parts else i18n.t(lang, "geo_no_data"))
 
